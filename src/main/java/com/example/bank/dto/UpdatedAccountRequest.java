@@ -1,4 +1,6 @@
 package com.example.bank.dto;
 
-public class UpdatedAccountRequest {
+import com.example.bank.entity.AccountType;
+
+public record UpdatedAccountRequest(AccountType accountType) {
 }

@@ -1,0 +1,16 @@
+[33mcommit bc3f68711c6d706275f4d79e7270c75908999718[m[33m ([m[1;32mouter-main[m[33m)[m
+Author: coder-shan1 <shrabansarkar5@gmail.com>
+Date:   Fri Sep 25 23:59:53 2026 +0530
+
+    feat: add in-memory CRUD API for customers
+
+ .idea/.gitignore          |  3 [32m+++[m
+ .idea/bank.iml            |  6 [32m++++++[m
+ .idea/compiler.xml        | 18 [32m++++++++++++++++++[m
+ .idea/encodings.xml       |  6 [32m++++++[m
+ .idea/jarRepositories.xml | 20 [32m++++++++++++++++++++[m
+ .idea/misc.xml            | 14 [32m++++++++++++++[m
+ .idea/modules.xml         |  8 [32m++++++++[m
+ .idea/vcs.xml             |  6 [32m++++++[m
+ bank                      |  1 [32m+[m
+ 9 files changed, 82 insertions(+)

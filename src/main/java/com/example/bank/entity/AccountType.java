@@ -1,4 +1,6 @@
 package com.example.bank.entity;
 
-public class AccountType {
+public enum AccountType {
+    SAVINGS,
+    CURRENT
 }

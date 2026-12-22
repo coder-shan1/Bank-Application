@@ -1,0 +1,7 @@
+[33mb155093[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m refactor: replace in-memory storage with JDBC in CustomerController
+[33m399a6b1[m feat: add JDBC CustomerRepository with CRUD methods
+[33m60af673[m feat: define customer request and response DTOs as records
+[33m3ff95f4[m Merge branch 'main' of https://github.com/coder-shan1/Bank-Application
+[33m7a0fa1a[m[33m ([m[1;31morigin/master[m[33m, [m[1;32mmaster[m[33m)[m chore: add JDBC and MySQL driver, configure datasource
+[33mae4f69d[m Initial commit
+[33ma05fdb9[m chore: initial project setup with hello endpoint

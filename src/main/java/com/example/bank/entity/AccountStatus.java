@@ -1,4 +1,7 @@
 package com.example.bank.entity;
 
-public class AccountStatus {
+public enum AccountStatus {
+    ACTIVE,
+    FROZEN,
+    CLOSED
 }

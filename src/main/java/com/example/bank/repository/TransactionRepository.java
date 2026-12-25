@@ -1,4 +1,7 @@
 package com.example.bank.repository;
 
-public class TransactionRepository {
+import com.example.bank.entity.Transaction;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 }

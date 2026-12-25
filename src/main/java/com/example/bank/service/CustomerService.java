@@ -3,8 +3,10 @@ package com.example.bank.service;
 import com.example.bank.dto.CustomerRequest;
 import com.example.bank.dto.CustomerResponse;
 import com.example.bank.entity.Customer;
+import com.example.bank.exception.CustomerHasAccountsException;
 import com.example.bank.exception.CustomerNotFoundException;
 import com.example.bank.exception.DuplicateEmailException;
+import com.example.bank.repository.AccountRepository;
 import com.example.bank.repository.CustomerRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -16,9 +18,12 @@ import java.util.List;
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
+    private final AccountRepository accountRepository;   // NEW: needed for the delete rule
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository,
+                           AccountRepository accountRepository) {
         this.customerRepository = customerRepository;
+        this.accountRepository = accountRepository;
     }
 
     public CustomerResponse createCustomer(CustomerRequest request) {
@@ -46,7 +51,6 @@ public class CustomerService {
     public CustomerResponse updateCustomer(Long id, CustomerRequest request) {
         Customer customer = findCustomer(id);
 
-        // only check when the email is actually changing
         if (!customer.getEmail().equalsIgnoreCase(request.email())
                 && customerRepository.existsByEmail(request.email())) {
             throw new DuplicateEmailException(request.email());
@@ -58,8 +62,15 @@ public class CustomerService {
         return toResponse(customer);   // no save(): Hibernate detects the changes
     }
 
+    @Transactional
     public void deleteCustomer(Long id) {
-        customerRepository.delete(findCustomer(id));
+        Customer customer = findCustomer(id);               // 404 if missing
+
+        if (accountRepository.existsByCustomerId(id)) {     // NEW: the rule
+            throw new CustomerHasAccountsException(id);     // 409
+        }
+
+        customerRepository.delete(customer);
     }
 
     private Customer findCustomer(Long id) {

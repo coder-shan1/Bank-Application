@@ -1,11 +1,15 @@
 
 package com.example.bank.controller;
 
-import com.example.bank.dto.AccountResponse;
-import com.example.bank.dto.CreateAccountRequest;
+import com.example.bank.dto.*;
 import com.example.bank.service.AccountService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import com.example.bank.dto.AccountResponse;
 
 import java.net.URI;
 import java.util.List;
@@ -34,6 +38,26 @@ public class AccountController {
     @GetMapping("/{id}")
     public AccountResponse getAccount(@PathVariable Long id) {
         return accountService.getAccount(id);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<AccountResponse> updateAccount(
+            @PathVariable Long id,
+            @RequestBody UpdateAccountRequest request) {
+
+        AccountResponse response = accountService.updateAccount(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+    @PostMapping("/{id}/deposit")
+    public TransactionResponse deposit(@PathVariable Long id,
+                                       @RequestBody AmountRequest request) {
+        return accountService.deposit(id, request);
+    }
+    @PostMapping ("/{id}/withdraw")
+    public TransactionResponse withdraw(@PathVariable Long id,
+                                        @RequestBody AmountRequest request){
+        return  accountService.withdraw(id,request);
     }
 
 //    @GetMapping("/customer/{customerId}")

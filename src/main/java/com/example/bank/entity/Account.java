@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;                        // NEW: for requireNonNull
 
+import com.example.bank.exception.InsufficientBalanceException;
 import jakarta.persistence.*;
 
 @Entity
@@ -63,6 +64,24 @@ public class Account {
     }
     public void changeAccountType(AccountType accountType) {
         this.accountType = Objects.requireNonNull(accountType, "Account type cannot be null");
+    }
+    public void deposit(BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("amount must be greater than zero");
+        }
+        this.balance = this.balance.add(amount);   // BigDecimal is immutable, so reassign
+    }
+    public void withdraw(BigDecimal amount){
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+
+        if (amount.compareTo(balance) > 0) {
+            throw new InsufficientBalanceException(id);
+        }
+
+        this.balance = this.balance.subtract(amount);
+
     }
 
     public Long getId() { return id; }

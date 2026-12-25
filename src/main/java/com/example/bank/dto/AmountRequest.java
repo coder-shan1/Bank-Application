@@ -1,4 +1,5 @@
 package com.example.bank.dto;
 
-public class AmountRequest {
-}
+import java.math.BigDecimal;
+
+public record AmountRequest(BigDecimal amount) { }
